@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Best Proposal 💖</title>
+
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffe6e6;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            overflow: hidden; /* NO button kabhi scroll out na ho */
+        }
+
+        .box {
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            position: relative; /* NO button absolute ke liye parent relative */
+        }
+
+        #yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #no {
+            background-color: gray;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>💖Can I hold a place in your future — Yes or No? 💖</h1>
+
+    <button id="yes" onclick="yesClick()">YES</button>
+    <button id="no">NO</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+
+    // Function to move NO button randomly
+    function moveNo() {
+        let x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        let y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // Desktop: mouse hover
+    noBtn.addEventListener("mouseover", moveNo);
+
+    // Mobile: touch support
+    noBtn.addEventListener("touchstart", moveNo);
+
+    // YES button click
+    function yesClick() {
+        document.body.innerHTML =
+        "<h1 style='color:#ff4d6d;text-align:center;font-size:28px;'>💘 Best decision that you have ever taken 💘</h1>";
+    }
+</script>
+
+</body>
+</html>
